@@ -1,10 +1,12 @@
 # Promptly
 
+[![CI](https://github.com/someshdayama/promptly/actions/workflows/ci.yml/badge.svg)](https://github.com/someshdayama/promptly/actions/workflows/ci.yml)
+
 **Turn old resumes, LinkedIn PDFs or rough notes into a clean, ATS-friendly resume you can edit line by line and download as a real PDF.**
 
 **Live:** <https://resumebuilder-promptly.vercel.app>
 
-## Features
+## What it does
 
 - **Any input:** paste text, upload a LinkedIn "Save to PDF" or an old resume PDF (text is read in the browser with pdf.js; 5 MB cap), and optionally add the job post to tailor the result.
 - **AI draft without invented facts:** Google Gemini (`gemini-2.5-flash`) returns JSON against a schema in which only always-knowable fields are required, so the model never has to make up dates, emails or degrees. Output is cleaned on the server (for example, nothing appears in both Skills and Certifications).
@@ -21,10 +23,11 @@
 | Framework | Next.js 16 (App Router), React 19, TypeScript (strict) |
 | AI | Google Gemini via `@google/generative-ai`, server side only |
 | PDF export | `@react-pdf/renderer`, client side |
-| PDF import / preview | `pdfjs-dist`, lazy-loaded, worker copied to `public/` by a script |
+| PDF import / preview | `pdfjs-dist`, lazy-loaded; worker copied to `public/` by a script |
 | Styling | CSS modules, black and white UI (red only for errors) |
-| Tests | Jest + React Testing Library (52 tests) |
-| Hosting | Vercel (auto-deploys `main`) |
+| Tests | Jest + React Testing Library (56 tests) |
+| CI | GitHub Actions: typecheck, lint, test, build |
+| Hosting | Vercel (deploys `main`) |
 
 ## Architecture
 
@@ -43,7 +46,7 @@ src/
 └── types/resume.ts
 ```
 
-Request flow: the browser posts the notes and optional job post to `POST /api/generate`. The route caps input size, rate-limits per instance, calls Gemini with a JSON schema, then sanitises and cleans the result. Everything after that (editing, layout, fit, PDF) runs in the browser.
+The browser posts the notes and optional job post to `POST /api/generate`. The route caps input size, rate-limits per instance, calls Gemini with a JSON schema, then sanitises and cleans the result. Everything after that (editing, layout, fit, PDF) runs in the browser.
 
 The on-screen templates and the PDF templates are kept in step on purpose, because the preview is the PDF.
 
@@ -52,7 +55,7 @@ The on-screen templates and the PDF templates are kept in step on purpose, becau
 Requires Node 20+ and a [Gemini API key](https://aistudio.google.com/apikey).
 
 ```bash
-npm install
+npm ci
 cp .env.example .env.local     # then put your key in .env.local
 npm run dev                    # http://localhost:3000
 ```
@@ -65,7 +68,5 @@ npm run build
 ```
 
 `GEMINI_API_KEY` is the only environment variable. Never commit it; `.env*` is git-ignored.
-
-## Deploy
 
 Vercel deploys `main` through its GitHub integration. Set `GEMINI_API_KEY` under Project → Environment Variables.
