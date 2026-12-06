@@ -9,7 +9,7 @@ export const STORAGE = {
 } as const;
 
 /** Keys used before v2. The old notes key could hold the example resume instead of your notes. */
-export const LEGACY = {
+const LEGACY = {
   notes: "promptly_saved_prompt",
   jobPost: "promptly_saved_job_desc",
   resume: "promptly_saved_resume",

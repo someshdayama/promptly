@@ -33,16 +33,22 @@ export default function PdfPreview({ blob, aspect, onPageClick }: Props) {
     if (!host || !blob) return;
     let cancelled = false;
     let lastWidth = 0;
+    let drawId = 0;
 
     const draw = async () => {
       const width = host.clientWidth;
       if (!width || width === lastWidth) return;
       lastWidth = width;
+      // A newer draw (resize) or a new blob supersedes this one: stop rendering and never
+      // let an older, slower draw replace the pages of a newer one.
+      const id = ++drawId;
+      const stale = () => cancelled || id !== drawId;
       const { pdfjs, worker } = await loadPdfjs();
       const doc = await pdfjs.getDocument({ data: new Uint8Array(await blob.arrayBuffer()), worker }).promise;
       const dpr = Math.min(3, window.devicePixelRatio || 1);
       const pages: HTMLElement[] = [];
       for (let n = 1; n <= doc.numPages; n++) {
+        if (stale()) break;
         const page = await doc.getPage(n);
         const base = page.getViewport({ scale: 1 });
         const viewport = page.getViewport({ scale: (width / base.width) * dpr });
@@ -66,7 +72,7 @@ export default function PdfPreview({ blob, aspect, onPageClick }: Props) {
         pages.push(wrap);
       }
       doc.destroy();
-      if (!cancelled) host.replaceChildren(...pages);
+      if (!stale()) host.replaceChildren(...pages);
     };
 
     draw().catch((err) => console.error(err));

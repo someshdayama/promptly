@@ -65,7 +65,7 @@ export function fitStyle(scale: number): Record<string, string> {
 
 const PX_PER_MM = 96 / 25.4;
 
-export const mmToPx = (mm: number) => mm * PX_PER_MM;
+const mmToPx = (mm: number) => mm * PX_PER_MM;
 
 export function contentBox(size: PageSize) {
   const widthMm = size.widthMm - 2 * PAGE_MARGIN_MM.horizontal;

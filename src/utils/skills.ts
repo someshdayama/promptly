@@ -15,9 +15,9 @@ const CATEGORY_RULES: { category: string; pattern: RegExp }[] = [
   { category: "Delivery & AI", pattern: /(agile|scrum|kanban|jira|confluence|safe|release train|llm|openai|gemini|machine learning|\bml\b|\bai\b|genai|langchain)/i },
 ];
 
-export const OTHER_CATEGORY = "Other";
+const OTHER_CATEGORY = "Other";
 
-export function categorizeSkill(skill: string): string {
+function categorizeSkill(skill: string): string {
   const s = skill.trim();
   const rule = CATEGORY_RULES.find((r) => r.pattern.test(s));
   return rule ? rule.category : OTHER_CATEGORY;

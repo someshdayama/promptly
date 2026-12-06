@@ -6,7 +6,7 @@ const STEPS = [
   { title: "Fix and download", text: "Click any line on the page to change it, pick a layout, then download a PDF." },
 ];
 
-export const FAQS = [
+const FAQS = [
   {
     q: "What happens to my text?",
     a: "When you tap Make my resume, your text (and the job post, if you add one) is sent to Google Gemini to write the resume. Promptly does not keep it on a server. Your notes and resume are saved only in this browser so they are still here when you come back. Clear removes them. Google's own terms apply to what it receives.",

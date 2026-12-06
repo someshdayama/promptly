@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { Check, Download, FileUp, Loader2, PenLine } from "lucide-react";
 import styles from "./Builder.module.css";
@@ -111,7 +111,8 @@ export default function Builder() {
   }, [resume, template, pageSize, pageMode, hydrated]);
 
   // ── Build the real PDF (shown in the preview and saved by Download), shortly after each change.
-  const pdfKey = resume ? JSON.stringify([resume, template, pageSize, pageMode]) : "";
+  // Memoised: serialising the whole resume on every keystroke in the notes box is wasted work.
+  const pdfKey = useMemo(() => (resume ? JSON.stringify([resume, template, pageSize, pageMode]) : ""), [resume, template, pageSize, pageMode]);
   const runRef = useRef(0);
   // Recent PDFs by content, so Edit → Done with no changes, or flipping back to a template,
   // paper or page mode you just saw, shows the PDF at once instead of laying it out again.
