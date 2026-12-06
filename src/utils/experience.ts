@@ -1,6 +1,6 @@
 import { ExperienceEntry } from "@/types/resume";
 
-export interface RoleWithIndex extends ExperienceEntry {
+interface RoleWithIndex extends ExperienceEntry {
   /** Index of this role in the original `experience` array (used for inline edits). */
   index: number;
 }

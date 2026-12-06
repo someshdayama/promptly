@@ -14,7 +14,7 @@ export interface ExperienceEntry {
   note?: string;
 }
 
-export interface EducationEntry {
+interface EducationEntry {
   institution: string;
   degree: string;
   startDate: string;

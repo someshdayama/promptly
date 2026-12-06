@@ -6,7 +6,7 @@ import { getSkillGroups } from "@/utils/skills";
  * They nudge users toward plain verbs, concrete scope, and a one-page fit.
  */
 
-export type IssueSeverity = "warning" | "info";
+type IssueSeverity = "warning" | "info";
 
 export interface BulletIssue {
   code: "buzzword" | "no-scope" | "too-long" | "weak-opening" | "filler-label";
@@ -14,7 +14,7 @@ export interface BulletIssue {
   severity: IssueSeverity;
 }
 
-export interface BulletReport {
+interface BulletReport {
   text: string;
   jobIndex: number;
   bulletIndex: number;
@@ -32,7 +32,7 @@ export interface ResumeReport {
 }
 
 /** Inflated words that read as filler to recruiters, with a plainer alternative. */
-export const BUZZWORDS: Record<string, string> = {
+const BUZZWORDS: Record<string, string> = {
   architected: "designed / built",
   spearheaded: "led",
   orchestrated: "ran / coordinated",
@@ -92,7 +92,7 @@ const BUZZWORD_PATTERNS = Object.keys(BUZZWORDS).map((word) => ({
   pattern: new RegExp(`(^|[^a-z-])${escapeRegex(word)}(?![a-z-])`, "i"),
 }));
 
-export const MAX_BULLET_CHARS = 220;
+const MAX_BULLET_CHARS = 220;
 
 const stripHtml = (s: string) => (s || "").replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").trim();
 
